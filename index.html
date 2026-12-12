@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feed-Forward Monocular Online 3D Reconstruction via Persistent Probabilistic Geometric Belief | AAAI 2027</title>
+  <meta name="description" content="Runze Fan, Jian Wu, Yuan Li, Qixiang Ma and Lili Wang, Beihang University. Paper, supplementary material and interactive 3D reconstruction comparisons for AAAI 2027.">
+  <meta name="citation_title" content="Feed-Forward Monocular Online 3D Reconstruction via Persistent Probabilistic Geometric Belief">
+  <meta name="citation_author" content="Fan, Runze">
+  <meta name="citation_author" content="Wu, Jian">
+  <meta name="citation_author" content="Li, Yuan">
+  <meta name="citation_author" content="Ma, Qixiang">
+  <meta name="citation_author" content="Wang, Lili">
+  <meta name="citation_conference_title" content="The Forty-First AAAI Conference on Artificial Intelligence">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="move" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+  </svg>
+
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="mark.svg" width="32" height="32" alt="">Geometric Belief</a>
+      <nav aria-label="Sections">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" aria-labelledby="title">
+      <div class="intro">
+        <canvas id="cloud" aria-hidden="true"></canvas>
+        <div class="venue">AAAI 2027</div>
+        <h1 id="title">Feed-Forward Monocular Online 3D Reconstruction <span>via <em>Persistent Probabilistic Geometric Belief</em></span></h1>
+        <ul class="authors" aria-label="Authors">
+          <li>Runze Fan</li><li>Jian Wu</li><li>Yuan Li</li><li>Qixiang Ma</li>
+          <li>Lili Wang<a class="contact" href="mailto:wanglily@buaa.edu.cn" aria-label="Email Lili Wang, corresponding author" title="Lili Wang · Corresponding author"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></a></li>
+        </ul>
+        <p class="affiliation">Beihang University</p>
+        <div class="resources" aria-label="Paper resources">
+          <a class="resource primary" href="paper.pdf" target="_blank" rel="noopener" aria-label="Paper (PDF, 9 pages, opens in a new tab)">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2.5H6A2 2 0 0 0 4 4.5v15A2 2 0 0 0 6 21.5h12a2 2 0 0 0 2-2V8.5z"/><path d="M14 2.5v6h6M8 12h8M8 16h6"/></svg>
+            Paper<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a class="resource secondary" href="supplementary.pdf" target="_blank" rel="noopener" aria-label="Supplementary material (PDF, 17 pages, opens in a new tab)">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+            Supplementary<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <!-- Replace each status with a real link when its resource is public. -->
+          <span class="resource pending">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>
+            Code <small>Coming soon</small>
+          </span>
+          <span class="resource pending">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3 20 21M6 21l6-7M14 10l5-6M9 2l4 5" stroke-width="2.5"/></svg>
+            arXiv <small>Coming soon</small>
+          </span>
+        </div>
+      </div>
+
+      <figure class="wrap showcase">
+        <!-- All three panels are windows onto the original, unmodified Figure 1. -->
+        <div class="demo">
+          <a href="teaser.jpg" class="scene enlarge" aria-label="View full Figure 1, including the input stream and ground truth">
+            <svg viewBox="710 358 1913 946" role="img" aria-label="A kitchen reconstructed as point geometry on the left and 3D Gaussians on the right. The estimated camera path is shown in blue.">
+              <image href="teaser.jpg" width="3332" height="1347"/>
+            </svg>
+            <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="comparisons">
+            <div class="compare">
+              <svg viewBox="92 691 576 284" aria-hidden="true"><image href="teaser.jpg" width="3332" height="1347"/></svg>
+              <svg class="baseline" viewBox="92 1022 576 284" aria-hidden="true"><image href="teaser.jpg" width="3332" height="1347"/></svg>
+              <span class="label left">Point3R</span><span class="label right">Ours</span>
+              <span class="divider"><svg class="icon" aria-hidden="true"><use href="#move"/></svg></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Geometry comparison. Move right to reveal Point3R, left to reveal our result.">
+            </div>
+            <div class="compare">
+              <svg viewBox="2669 692 570 286" aria-hidden="true"><image href="teaser.jpg" width="3332" height="1347"/></svg>
+              <svg class="baseline" viewBox="2669 1021 570 286" aria-hidden="true"><image href="teaser.jpg" width="3332" height="1347"/></svg>
+              <span class="label left">LongSplat</span><span class="label right">Ours</span>
+              <span class="divider"><svg class="icon" aria-hidden="true"><use href="#move"/></svg></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Novel view comparison. Move right to reveal LongSplat, left to reveal our result.">
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <span><strong>One camera, 1,600 frames.</strong> The model retains 2.5 million hypotheses, compared with 300 million elements when accumulating every frame.</span>
+          <span class="hint"><svg class="icon" aria-hidden="true"><use href="#move"/></svg>Drag to compare</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract" class="wrap section">
+      <div class="copy">
+        <h2>Abstract</h2>
+        <p>Feed-forward monocular online 3D reconstruction causally processes an image stream and maintains a globally consistent scene representation. Existing methods preserve history through implicit or explicit memories, risking evidence loss in the former and the propagation of monocular ambiguity, prediction noise, and pose errors in the latter. We formulate this task as sequential probabilistic inference and introduce a persistent multi-hypothesis global geometric belief.</p>
+        <p>For each incoming frame, an observation network predicts probabilistic local geometric observations. A coarse-to-fine retrieval and association strategy then identifies candidate hypotheses from the global belief. Next, the inferred associations guide pose refinement and condition Bayesian fusion of local likelihoods and retrieved priors, producing belief-conditioned local posteriors. In the reverse direction, association-weighted observation evidence updates matched hypotheses, while birth, split, merge, and prune operations expand, revise, and compact the global belief.</p>
+        <p>A primitive-decoupled readout converts the local posteriors and the global belief into either point geometry or renderable 3D Gaussians. Across five benchmarks, our method achieves leading performance in reconstruction and rendering while exhibiting slower error accumulation and controlled representation growth over long sequences.</p>
+      </div>
+    </section>
+
+    <section id="method" class="wrap section">
+      <div class="copy">
+        <h2>Method</h2>
+        <p>Each new frame supplies evidence about the scene. The model matches these observations to stored geometric hypotheses, refines the camera pose, and revises its belief about the scene. From this shared representation, it can recover point geometry or render new views with 3D Gaussians.</p>
+      </div>
+      <figure>
+        <a class="enlarge" href="method.jpg" aria-label="View full method diagram">
+          <img src="method.jpg" loading="lazy" width="4870" height="1363" alt="The model retrieves candidate hypotheses and uses probabilistic association to refine the pose and update both local and global geometry.">
+          <span class="zoom"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+        </a>
+        <figcaption><a href="paper.pdf#page=3" target="_blank" rel="noopener">Paper, Figure 2 <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></figcaption>
+      </figure>
+    </section>
+
+    <section id="results" class="wrap section">
+      <div class="copy">
+        <h2>Reconstruction over time</h2>
+        <p>Choose how many frames the model has seen to explore eight reconstructions from 7-Scenes and NRGBD. Each sequence has its own length.</p>
+      </div>
+      <figure>
+        <div class="frames" role="group" aria-label="Number of observed frames" hidden>
+          <button type="button" aria-pressed="false">10</button>
+          <button type="button" aria-pressed="false">200</button>
+          <button type="button" aria-pressed="false">400</button>
+          <button type="button" aria-pressed="false">800</button>
+          <button type="button" aria-pressed="true">All frames</button>
+        </div>
+        <div id="samples" role="img" aria-label="Our results for eight scenes after all frames"></div>
+        <noscript><a href="sequences.jpg"><img src="sequences.jpg" loading="lazy" width="4418" height="5305" alt="Long-sequence reconstructions at 10, 200, 400, 800 and all frames"></a></noscript>
+        <figcaption><a href="supplementary.pdf#page=10" target="_blank" rel="noopener">All methods in Supplementary, Figure S3 <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></figcaption>
+      </figure>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>State Key Laboratory of Virtual Reality Technology and Systems<br>School of Computer Science and Engineering, Beihang University</div>
+    <a href="#overview">Back to top ↑</a>
+  </footer>
+  <dialog aria-label="Full figure">
+    <div class="dialog-controls">
+      <a href="teaser.jpg" target="_blank" rel="noopener">Original image <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      <button type="button" aria-label="Close figure" autofocus>×</button>
+    </div>
+    <img alt="">
+  </dialog>
+</body>
+</html>
